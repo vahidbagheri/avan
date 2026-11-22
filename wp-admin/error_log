@@ -1,0 +1,206 @@
+[22-Nov-2026 09:17:39 Asia/Tehran] PHP Warning:  Constant DISALLOW_FILE_EDIT already defined, this will be an error in PHP 9 in /home/avanch/public_html/wp-config.php on line 103
+[22-Nov-2026 05:47:45 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 09:17:46 Asia/Tehran] PHP Warning:  Constant DISALLOW_FILE_EDIT already defined, this will be an error in PHP 9 in /home/avanch/public_html/wp-config.php on line 103
+[22-Nov-2026 09:17:49 Asia/Tehran] PHP Warning:  Constant DISALLOW_FILE_EDIT already defined, this will be an error in PHP 9 in /home/avanch/public_html/wp-config.php on line 103
+[22-Nov-2026 05:47:49 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 05:47:49 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 05:47:49 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 09:17:51 Asia/Tehran] PHP Warning:  Constant DISALLOW_FILE_EDIT already defined, this will be an error in PHP 9 in /home/avanch/public_html/wp-config.php on line 103
+[22-Nov-2026 09:17:52 Asia/Tehran] PHP Warning:  Constant DISALLOW_FILE_EDIT already defined, this will be an error in PHP 9 in /home/avanch/public_html/wp-config.php on line 103
+[22-Nov-2026 05:47:53 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 05:47:53 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 05:47:53 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 09:17:53 Asia/Tehran] PHP Warning:  Constant DISALLOW_FILE_EDIT already defined, this will be an error in PHP 9 in /home/avanch/public_html/wp-config.php on line 103
+[22-Nov-2026 05:48:14 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 05:48:14 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 05:48:14 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 05:50:57 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 05:50:57 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 05:50:57 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:02:12 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:02:37 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:02:48 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:02:55 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:02:56 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:04:00 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:04:20 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:04:24 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:04:24 UTC] PHP Fatal error:  Uncaught TypeError: voiceweb_wc_page_title(): Argument #2 ($post_id) must be of type int, string given, called in /home/avanch/public_html/wp-includes/class-wp-hook.php on line 353 and defined in /home/avanch/public_html/wp-content/themes/voiceweb/inc/woocommerce/templates.php:27
+Stack trace:
+#0 /home/avanch/public_html/wp-includes/class-wp-hook.php(353): voiceweb_wc_page_title()
+#1 /home/avanch/public_html/wp-includes/plugin.php(206): WP_Hook->apply_filters()
+#2 /home/avanch/public_html/wp-includes/class-walker-nav-menu.php(234): apply_filters()
+#3 /home/avanch/public_html/wp-includes/class-wp-walker.php(150): Walker_Nav_Menu->start_el()
+#4 /home/avanch/public_html/wp-includes/class-wp-walker.php(251): Walker->display_element()
+#5 /home/avanch/public_html/wp-includes/nav-menu-template.php(621): Walker->walk()
+#6 /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/language-switcher/class-wpml-ls-render.php(276): walk_nav_menu_tree()
+#7 /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/language-switcher/class-wpml-ls-render.php(122): WPML_LS_Render->render_menu_preview()
+#8 /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/language-switcher/class-wpml-ls-admin-ui.php(327): WPML_LS_Render->get_preview()
+#9 /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/language-switcher/class-wpml-ls-admin-ui.php(374): WPML_LS_Admin_UI->get_all_previews()
+#10 /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/language-switcher/class-wpml-ls-admin-ui.php(253): WPML_LS_Admin_UI->get_main_ui_model()
+#11 /home/avanch/public_html/wp-includes/class-wp-hook.php(353): WPML_LS_Admin_UI->after_languages_url_format_action()
+#12 /home/avanch/public_html/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#13 /home/avanch/public_html/wp-includes/plugin.php(523): WP_Hook->do_action()
+#14 /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/menu/languages.php(600): do_action()
+#15 /home/avanch/public_html/wp-admin/admin.php(298): include('/home/avanch/pu...')
+#16 {main}
+  thrown in /home/avanch/public_html/wp-content/themes/voiceweb/inc/woocommerce/templates.php on line 27
+[22-Nov-2026 06:04:42 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:04:58 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:05:01 UTC] PHP Fatal error:  Uncaught TypeError: voiceweb_wc_page_title(): Argument #2 ($post_id) must be of type int, string given, called in /home/avanch/public_html/wp-includes/class-wp-hook.php on line 353 and defined in /home/avanch/public_html/wp-content/themes/voiceweb/inc/woocommerce/templates.php:27
+Stack trace:
+#0 /home/avanch/public_html/wp-includes/class-wp-hook.php(353): voiceweb_wc_page_title()
+#1 /home/avanch/public_html/wp-includes/plugin.php(206): WP_Hook->apply_filters()
+#2 /home/avanch/public_html/wp-includes/class-walker-nav-menu.php(234): apply_filters()
+#3 /home/avanch/public_html/wp-includes/class-wp-walker.php(150): Walker_Nav_Menu->start_el()
+#4 /home/avanch/public_html/wp-includes/class-wp-walker.php(251): Walker->display_element()
+#5 /home/avanch/public_html/wp-includes/nav-menu-template.php(621): Walker->walk()
+#6 /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/language-switcher/class-wpml-ls-render.php(276): walk_nav_menu_tree()
+#7 /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/language-switcher/class-wpml-ls-render.php(122): WPML_LS_Render->render_menu_preview()
+#8 /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/language-switcher/class-wpml-ls-admin-ui.php(327): WPML_LS_Render->get_preview()
+#9 /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/language-switcher/class-wpml-ls-admin-ui.php(374): WPML_LS_Admin_UI->get_all_previews()
+#10 /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/language-switcher/class-wpml-ls-admin-ui.php(253): WPML_LS_Admin_UI->get_main_ui_model()
+#11 /home/avanch/public_html/wp-includes/class-wp-hook.php(353): WPML_LS_Admin_UI->after_languages_url_format_action()
+#12 /home/avanch/public_html/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#13 /home/avanch/public_html/wp-includes/plugin.php(523): WP_Hook->do_action()
+#14 /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/menu/languages.php(600): do_action()
+#15 /home/avanch/public_html/wp-admin/admin.php(298): include('/home/avanch/pu...')
+#16 {main}
+  thrown in /home/avanch/public_html/wp-content/themes/voiceweb/inc/woocommerce/templates.php on line 27
+[22-Nov-2026 06:07:03 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:07:03 UTC] PHP Fatal error:  Uncaught TypeError: voiceweb_wc_page_title(): Argument #2 ($post_id) must be of type int, string given, called in /home/avanch/public_html/wp-includes/class-wp-hook.php on line 353 and defined in /home/avanch/public_html/wp-content/themes/voiceweb/inc/woocommerce/templates.php:27
+Stack trace:
+#0 /home/avanch/public_html/wp-includes/class-wp-hook.php(353): voiceweb_wc_page_title()
+#1 /home/avanch/public_html/wp-includes/plugin.php(206): WP_Hook->apply_filters()
+#2 /home/avanch/public_html/wp-includes/class-walker-nav-menu.php(234): apply_filters()
+#3 /home/avanch/public_html/wp-includes/class-wp-walker.php(150): Walker_Nav_Menu->start_el()
+#4 /home/avanch/public_html/wp-includes/class-wp-walker.php(251): Walker->display_element()
+#5 /home/avanch/public_html/wp-includes/nav-menu-template.php(621): Walker->walk()
+#6 /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/language-switcher/class-wpml-ls-render.php(276): walk_nav_menu_tree()
+#7 /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/language-switcher/class-wpml-ls-render.php(122): WPML_LS_Render->render_menu_preview()
+#8 /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/language-switcher/class-wpml-ls-admin-ui.php(327): WPML_LS_Render->get_preview()
+#9 /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/language-switcher/class-wpml-ls-admin-ui.php(374): WPML_LS_Admin_UI->get_all_previews()
+#10 /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/language-switcher/class-wpml-ls-admin-ui.php(253): WPML_LS_Admin_UI->get_main_ui_model()
+#11 /home/avanch/public_html/wp-includes/class-wp-hook.php(353): WPML_LS_Admin_UI->after_languages_url_format_action()
+#12 /home/avanch/public_html/wp-includes/class-wp-hook.php(377): WP_Hook->apply_filters()
+#13 /home/avanch/public_html/wp-includes/plugin.php(523): WP_Hook->do_action()
+#14 /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/menu/languages.php(600): do_action()
+#15 /home/avanch/public_html/wp-admin/admin.php(298): include('/home/avanch/pu...')
+#16 {main}
+  thrown in /home/avanch/public_html/wp-content/themes/voiceweb/inc/woocommerce/templates.php on line 27
+[22-Nov-2026 06:09:03 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:09:07 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:09:11 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:09:28 UTC] PHP Warning:  Attempt to read property "post_type" on null in /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/taxonomy-term-translation/class-wpml-term-actions.php on line 179
+[22-Nov-2026 06:09:28 UTC] PHP Warning:  Attempt to read property "post_type" on null in /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/taxonomy-term-translation/class-wpml-term-actions.php on line 179
+[22-Nov-2026 06:09:29 UTC] PHP Warning:  Attempt to read property "post_type" on null in /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/taxonomy-term-translation/class-wpml-term-actions.php on line 179
+[22-Nov-2026 06:09:29 UTC] PHP Warning:  Attempt to read property "post_type" on null in /home/avanch/public_html/wp-content/plugins/sitepress-multilingual-cms/classes/taxonomy-term-translation/class-wpml-term-actions.php on line 179
+[22-Nov-2026 06:10:13 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:10:22 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:10:23 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:10:34 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:10:35 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:10:45 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:10:51 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:10:53 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:11:09 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:11:10 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:11:16 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:11:21 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:11:22 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:11:33 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:11:42 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:11:43 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:11:48 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:11:48 UTC] PHP Warning:  include(/home/avanch/public_html/wp-content/languages/plugins/duplicate-post-ar.l10n.php): Failed to open stream: No such file or directory in /home/avanch/public_html/wp-includes/l10n.php on line 1682
+[22-Nov-2026 06:11:48 UTC] PHP Warning:  include(/home/avanch/public_html/wp-content/languages/plugins/duplicate-post-ar.l10n.php): Failed to open stream: No such file or directory in /home/avanch/public_html/wp-includes/l10n.php on line 1682
+[22-Nov-2026 06:11:48 UTC] PHP Warning:  include(): Failed opening '/home/avanch/public_html/wp-content/languages/plugins/duplicate-post-ar.l10n.php' for inclusion (include_path='.:/opt/alt/php84/usr/share/pear:/opt/alt/php84/usr/share/php:/usr/share/pear:/usr/share/php') in /home/avanch/public_html/wp-includes/l10n.php on line 1682
+[22-Nov-2026 06:11:48 UTC] PHP Warning:  include(/home/avanch/public_html/wp-content/languages/plugins/duplicate-post-fa_IR.l10n.php): Failed to open stream: No such file or directory in /home/avanch/public_html/wp-includes/l10n.php on line 1682
+[22-Nov-2026 06:11:48 UTC] PHP Warning:  include(/home/avanch/public_html/wp-content/languages/plugins/duplicate-post-fa_IR.l10n.php): Failed to open stream: No such file or directory in /home/avanch/public_html/wp-includes/l10n.php on line 1682
+[22-Nov-2026 06:11:48 UTC] PHP Warning:  include(): Failed opening '/home/avanch/public_html/wp-content/languages/plugins/duplicate-post-fa_IR.l10n.php' for inclusion (include_path='.:/opt/alt/php84/usr/share/pear:/opt/alt/php84/usr/share/php:/usr/share/pear:/usr/share/php') in /home/avanch/public_html/wp-includes/l10n.php on line 1682
+[22-Nov-2026 06:11:48 UTC] PHP Warning:  include(/home/avanch/public_html/wp-content/languages/plugins/duplicate-post-tr_TR.l10n.php): Failed to open stream: No such file or directory in /home/avanch/public_html/wp-includes/l10n.php on line 1682
+[22-Nov-2026 06:11:48 UTC] PHP Warning:  include(/home/avanch/public_html/wp-content/languages/plugins/duplicate-post-tr_TR.l10n.php): Failed to open stream: No such file or directory in /home/avanch/public_html/wp-includes/l10n.php on line 1682
+[22-Nov-2026 06:11:48 UTC] PHP Warning:  include(): Failed opening '/home/avanch/public_html/wp-content/languages/plugins/duplicate-post-tr_TR.l10n.php' for inclusion (include_path='.:/opt/alt/php84/usr/share/pear:/opt/alt/php84/usr/share/php:/usr/share/pear:/usr/share/php') in /home/avanch/public_html/wp-includes/l10n.php on line 1682
+[22-Nov-2026 06:11:53 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:13:30 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:13:43 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:13:51 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:14:00 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:14:03 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:14:05 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:14:09 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:14:18 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:14:22 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:14:32 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:14:36 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:14:37 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:14:49 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:14:57 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:15:05 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:15:14 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:15:16 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:15:20 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:15:48 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:16:43 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:16:51 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:16:58 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:17:09 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:17:21 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:19:55 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:20:06 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:20:12 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:20:42 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:24:40 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:25:13 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:25:26 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:25:37 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:25:51 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:26:10 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:26:15 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:26:26 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:26:37 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:26:41 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:26:46 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:27:07 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:27:45 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:27:50 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:27:50 UTC] PHP Warning:  Undefined array key "recommended_version" in /home/avanch/public_html/wp-admin/includes/class-wp-site-health.php on line 782
+[22-Nov-2026 06:27:50 UTC] PHP Warning:  Undefined array key "recommended_version" in /home/avanch/public_html/wp-admin/includes/class-wp-site-health.php on line 786
+[22-Nov-2026 06:31:26 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:31:26 UTC] PHP Warning:  Undefined array key "recommended_version" in /home/avanch/public_html/wp-admin/includes/class-wp-site-health.php on line 782
+[22-Nov-2026 06:31:26 UTC] PHP Warning:  Undefined array key "recommended_version" in /home/avanch/public_html/wp-admin/includes/class-wp-site-health.php on line 786
+[22-Nov-2026 06:32:21 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:32:21 UTC] PHP Warning:  Undefined array key "recommended_version" in /home/avanch/public_html/wp-admin/includes/class-wp-site-health.php on line 782
+[22-Nov-2026 06:32:21 UTC] PHP Warning:  Undefined array key "recommended_version" in /home/avanch/public_html/wp-admin/includes/class-wp-site-health.php on line 786
+[22-Nov-2026 06:32:30 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:32:36 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:33:23 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:33:27 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:33:27 UTC] PHP Warning:  Undefined array key "recommended_version" in /home/avanch/public_html/wp-admin/includes/class-wp-site-health.php on line 782
+[22-Nov-2026 06:33:27 UTC] PHP Warning:  Undefined array key "recommended_version" in /home/avanch/public_html/wp-admin/includes/class-wp-site-health.php on line 786
+[22-Nov-2026 06:35:55 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:35:55 UTC] PHP Warning:  Undefined array key "recommended_version" in /home/avanch/public_html/wp-admin/includes/class-wp-site-health.php on line 782
+[22-Nov-2026 06:35:55 UTC] PHP Warning:  Undefined array key "recommended_version" in /home/avanch/public_html/wp-admin/includes/class-wp-site-health.php on line 786
+[22-Nov-2026 06:36:14 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:36:14 UTC] PHP Warning:  Undefined array key "recommended_version" in /home/avanch/public_html/wp-admin/includes/class-wp-site-health.php on line 782
+[22-Nov-2026 06:36:14 UTC] PHP Warning:  Undefined array key "recommended_version" in /home/avanch/public_html/wp-admin/includes/class-wp-site-health.php on line 786
+[22-Nov-2026 06:36:43 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:36:43 UTC] PHP Warning:  Undefined array key "recommended_version" in /home/avanch/public_html/wp-admin/includes/class-wp-site-health.php on line 782
+[22-Nov-2026 06:36:43 UTC] PHP Warning:  Undefined array key "recommended_version" in /home/avanch/public_html/wp-admin/includes/class-wp-site-health.php on line 786
+[22-Nov-2026 06:37:44 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:37:46 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:37:51 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:37:55 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:38:19 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:38:22 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:38:38 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:38:39 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:39:55 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:40:09 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:40:09 UTC] PHP Warning:  Undefined array key "recommended_version" in /home/avanch/public_html/wp-admin/includes/class-wp-site-health.php on line 782
+[22-Nov-2026 06:40:09 UTC] PHP Warning:  Undefined array key "recommended_version" in /home/avanch/public_html/wp-admin/includes/class-wp-site-health.php on line 786
+[22-Nov-2026 06:40:52 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 06:42:39 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro/lib/updater/updates.php on line 157
+[22-Nov-2026 07:06:44 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro1/lib/updater/updates.php on line 157
+[22-Nov-2026 07:06:50 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro1/lib/updater/updates.php on line 157
+[22-Nov-2026 07:09:22 UTC] PHP Warning:  Undefined array key "wp_update_data" in /home/avanch/public_html/wp-content/plugins/ithemes-security-pro1/lib/updater/updates.php on line 157

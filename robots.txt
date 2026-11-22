@@ -1,0 +1,27 @@
+# Avan Charm public storefront
+User-agent: *
+
+# Block WordPress admin
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+# Block login page
+Disallow: /wp-login.php
+
+# Block search results pages
+Disallow: /?s=
+
+# Author archives are not part of the public editorial structure.
+Disallow: /author/
+
+# Block unnecessary feeds
+Disallow: /*/feed/
+Disallow: /*/trackback/
+
+# Allow CSS, JS, and images for rendering
+Allow: /wp-content/uploads/
+Allow: /wp-content/themes/
+Allow: /wp-content/plugins/
+
+# Sitemap
+Sitemap: https://avancharm.ir/wp-sitemap.xml
