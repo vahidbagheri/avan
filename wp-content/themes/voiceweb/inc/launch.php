@@ -14,22 +14,22 @@ add_filter( 'wp_sitemaps_posts_query_args', static function ( array $args, strin
 	return $args;
 }, 30, 2 );
 
-// The storefront uses its own menus/modals, so Bootstrap components are not needed on this page.
+// Keep the configured font-display policy: optional can strand a cold visit on fallback.
 add_filter( 'cn/font-config', static function ( array $config ): array {
 	if ( is_front_page() && isset( $config['fa']['font_faces'] ) ) {
 		$file = get_template_directory() . '/config/launch-display-fonts.json';
 		$optimized = is_file( $file ) ? json_decode( file_get_contents( $file ), true ) : array();
 		foreach ( $config['fa']['font_faces'] as &$face ) {
-			$face['display'] = 'optional';
 			if ( ! preg_match( '/DanaFaNum-(Regular|Medium|Bold)\.woff2$/', $face['path'] ?? '', $weight ) ) { continue; }
 			$record = $optimized[ $weight[1] ] ?? null;
 			$original = get_template_directory() . '/' . $face['path'];
 			if ( $record && is_file( $original ) && is_file( get_template_directory() . '/' . $record['path'] ) && hash_equals( $record['source_sha256'], hash_file( 'sha256', $original ) ) ) { $face['path'] = $record['path']; }
-			$face['preload'] = $weight[1] === 'Bold';
+			$face['preload'] = ! empty( $face['preload'] ) || $weight[1] === 'Bold';
 		}
 	}
 	return $config;
 } );
+// The storefront uses its own menus/modals, so Bootstrap components are not needed on this page.
 foreach ( array( 'cn/default-resources/css', 'cn/default-resources/js' ) as $filter ) {
 	add_filter( $filter, static fn( $resources ) => is_front_page() ? array_diff( $resources, array( 'bootstrap' ) ) : $resources );
 }
@@ -89,6 +89,9 @@ function voiceweb_launch_inline_styles(): void {
 	$styles = wp_styles();
 	foreach ( $styles->registered as $handle => $style ) {
 		if ( ! $style->src || ! wp_style_is( $handle, 'enqueued' ) || in_array( $handle, voiceweb_launch_deferred_styles(), true ) ) { continue; }
+		// WP_Styles selects RTL replacements/additions when printing. Clearing src here
+		// would bypass that step and inline the LTR source (including the admin bar).
+		if ( ! empty( $style->extra['rtl'] ) ) { continue; }
 		$src = $style->src;
 		$parts = wp_parse_url( $src );
 		if ( ! empty( $parts['host'] ) && $parts['host'] !== wp_parse_url( home_url(), PHP_URL_HOST ) ) { continue; }
