@@ -6,7 +6,14 @@
   var sessionPromise = null;
   var otpController = null;
   var instances = [];
+  var stages = { sms: 'phone', email: 'email', google: 'google', password: 'password' };
   var numberFormat = new Intl.NumberFormat(config.locale, { useGrouping: false });
+  if (config.authError || config.googlePending || config.loggedIn) {
+    var cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete('vwa_error'); cleanUrl.searchParams.delete('vwa_google_link');
+    if (config.loggedIn) cleanUrl.searchParams.delete('vwa_login');
+    window.history.replaceState(window.history.state, '', cleanUrl.href);
+  }
 
   function digits(value) {
     return String(value).replace(/[۰-۹٠-٩]/g, function (digit) {
@@ -49,12 +56,25 @@
   function stopOtp() {
     if (otpController) { otpController.abort(); otpController = null; }
   }
+  function goToAccount(url, replace) {
+    var target = new URL(url || config.accountUrl, window.location.href);
+    target.searchParams.delete('vwa_error'); target.searchParams.delete('vwa_google_link'); target.searchParams.delete('vwa_google_callback');
+    // A distinct URL forces a document load even when signing in on the account page itself.
+    target.searchParams.set('vwa_login', Date.now().toString(36) + '-' + Math.random().toString(36).slice(2));
+    if (replace) window.location.replace(target.href); else window.location.assign(target.href);
+  }
 
   function Form(root) {
     this.root = root;
     this.panel = root.querySelector('.vwa-panel');
     this.forms = Array.from(root.querySelectorAll('[data-vwa-form]'));
-    this.stage = 'phone';
+    this.methods = config.methods || ['sms', 'password'];
+    this.defaultStage = stages[this.methods[0]] || 'password';
+    this.stage = this.defaultStage;
+    this.channel = this.methods[0] === 'email' ? 'email' : 'sms';
+    this.email = '';
+    this.googleProof = '';
+    this.cooldowns = {};
     this.busy = false;
     this.challenge = '';
     this.verified = false;
@@ -66,11 +86,44 @@
     this.inertSiblings = [];
     this.scrollY = 0;
     this.bind();
+    this.stageTo(this.stage);
+    if (config.authError) this.feedback(config.authError);
+    if (config.googlePending && (root.dataset.vwaMode === 'inline' || !document.querySelector('.vwa-inline[data-vwa-root]'))) {
+      this.channel = 'email'; this.googleProof = config.googlePending.proof;
+      this.form('email').elements.email.value = config.googlePending.email;
+      this.form('email').elements.email.readOnly = true;
+      this.redirect = config.googlePending.redirect;
+      this.root.querySelector('[data-vwa-remember]').checked = config.googlePending.remember;
+      this.stageTo('email'); this.feedback(text.google_verify_email);
+    }
     this.updateTimer();
     var self = this;
     this.timer = window.setInterval(function () { self.updateTimer(); }, 1000);
   }
   Form.prototype.visible = function () { return !this.root.hidden; };
+  Form.prototype.selectMethod = function (method) {
+    if (this.busy || this.methods.indexOf(method) < 0) return;
+    this.challenge = ''; this.verified = false; this.lastCode = '';
+    this.googleProof = ''; this.form('email').elements.email.readOnly = false;
+    if (method === 'email' || method === 'sms') this.channel = method;
+    this.cooldownUntil = this.cooldowns[this.channel] || 0;
+    this.stageTo(stages[method]);
+    this.updateTimer();
+  };
+  Form.prototype.applySession = function (data) {
+    if (data.logged_in) { goToAccount(data.account_url, true); return; }
+    var self = this;
+    if (data.methods) {
+      this.methods = data.methods;
+      this.root.querySelectorAll('[data-vwa-method]').forEach(function (button) { button.hidden = self.methods.indexOf(button.dataset.vwaMethod) < 0; });
+    }
+    var unavailable = this.stage === 'phone' && !data.sms_available ? 'sms_configuration' : this.stage === 'google' && !data.google_available ? 'google_configuration' : '';
+    if (unavailable) {
+      var alternate = this.methods.find(function (method) { return (method !== 'sms' || data.sms_available) && (method !== 'google' || data.google_available); });
+      if (alternate) this.selectMethod(alternate);
+      this.feedback(text[unavailable]);
+    }
+  };
   Form.prototype.form = function (stage) { return this.forms.find(function (form) { return form.dataset.vwaForm === stage; }); };
   Form.prototype.feedback = function (message, input) {
     var box = this.root.querySelector('[data-vwa-feedback]');
@@ -83,15 +136,18 @@
     this.stage = stage;
     this.feedback('');
     this.forms.forEach(function (form) { form.hidden = form.dataset.vwaForm !== stage; });
-    var titles = { phone: 'login_title', code: 'code_title', register: 'register_title', password: 'password_title' };
-    var descriptions = { phone: text.phone_intro, code: text.code_intro.replace('%s', formatted(this.mobile)), register: text.register_intro, password: '' };
+    var titles = { phone: 'login_title', email: 'email_title', google: 'google_title', code: 'code_title', register: 'register_title', password: 'password_title' };
+    var descriptions = { phone: text.phone_intro, email: text.email_intro, google: text.google_intro, code: this.channel === 'email' ? text.email_code_intro.replace('%s', this.email) : text.code_intro.replace('%s', formatted(this.mobile)), register: text.register_intro, password: '' };
     this.root.querySelector('[data-vwa-title]').textContent = text[titles[stage]];
     this.root.querySelector('[data-vwa-description]').textContent = descriptions[stage];
     this.root.querySelector('[data-vwa-description]').hidden = !descriptions[stage];
-    this.root.querySelector('[data-vwa-back]').hidden = stage === 'phone';
-    this.root.querySelector('[data-vwa-remember-wrap]').hidden = stage === 'phone';
+    this.root.querySelector('[data-vwa-back]').hidden = stage !== 'code' && stage !== 'register';
+    this.root.querySelector('[data-vwa-remember-wrap]').hidden = stage === 'phone' || stage === 'email';
+    var method = stage === 'phone' ? 'sms' : stage === 'code' || stage === 'register' ? this.channel : stage;
+    this.root.querySelectorAll('[data-vwa-method]').forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.vwaMethod === method)); });
+    this.root.querySelector('[data-vwa-edit-label]').textContent = this.channel === 'email' ? text.edit_email : text.edit_phone;
     var self = this;
-    this.root.querySelectorAll('[data-vwa-phone]').forEach(function (el) { el.textContent = formatted(self.mobile); });
+    this.root.querySelectorAll('[data-vwa-phone]').forEach(function (el) { el.textContent = self.channel === 'email' ? self.email : formatted(self.mobile); });
     if (this.visible()) {
       window.requestAnimationFrame(function () {
         var field = self.form(stage).querySelector('input:not([type="checkbox"])');
@@ -114,6 +170,7 @@
       });
     });
     this.root.querySelector('[data-vwa-back]').disabled = value;
+    this.root.querySelectorAll('[data-vwa-method]').forEach(function (button) { button.disabled = value; });
     this.updateTimer();
     if (!value && this.visible()) {
       var invalid = this.form(this.stage).querySelector('[aria-invalid="true"]');
@@ -124,11 +181,13 @@
     var field = error.data && error.data.field;
     var input = field ? this.form(this.stage).querySelector('[name="' + (field === 'username' ? 'username' : 'password') + '"]') : null;
     if (error.code === 'vwa_invalid_phone') input = this.form('phone').elements.phone;
+    if (error.code === 'vwa_invalid_email') input = this.form('email').elements.email;
     if (error.code === 'vwa_invalid_code') input = this.form('code').elements.code;
     if (error.code === 'vwa_invalid_credentials') input = this.form('password').elements.password;
     this.feedback(error.message || text.network, input);
     if (error.data && error.data.retry_after) {
       this.cooldownUntil = Date.now() + error.data.retry_after * 1000;
+      this.cooldowns[this.channel] = this.cooldownUntil;
       this.updateTimer();
     }
     if (error.code === 'vwa_invalid_code' && input) input.select();
@@ -156,19 +215,24 @@
   };
   Form.prototype.send = async function (resend) {
     if (this.busy || (resend && Date.now() < this.cooldownUntil)) return;
+    var emailMode = this.channel === 'email';
+    var emailInput = this.form('email').elements.email;
+    var email = emailInput.value.trim();
     var mobile = phone(this.form('phone').elements.phone.value);
-    if (!/^09\d{9}$/.test(mobile)) { this.feedback(text.invalid_phone, this.form('phone').elements.phone); return; }
+    if (emailMode && (!email || !emailInput.validity.valid)) { this.feedback(text.invalid_email, emailInput); return; }
+    if (!emailMode && !/^09\d{9}$/.test(mobile)) { this.feedback(text.invalid_phone, this.form('phone').elements.phone); return; }
     this.feedback(''); this.pending(true);
     // Start listening before sending the SMS, as required by WebOTP.
-    this.webOtp();
+    if (!emailMode) this.webOtp();
     try {
-      var data = await request('request-code', { phone: mobile });
-      this.mobile = data.phone;
+      var data = await request(emailMode ? 'request-email-code' : 'request-code', emailMode ? { email: email, google_proof: this.googleProof } : { phone: mobile });
+      if (emailMode) this.email = data.email; else this.mobile = data.phone;
       this.challenge = data.challenge;
       this.verified = false;
       this.lastCode = '';
       this.form('code').elements.code.value = '';
       this.cooldownUntil = Date.now() + data.resend_after * 1000;
+      this.cooldowns[this.channel] = this.cooldownUntil;
       this.stageTo('code');
     } catch (error) { stopOtp(); this.error(error); }
     finally { this.pending(false); }
@@ -183,7 +247,9 @@
       body.code = digits(form.elements.code.value).replace(/\s/g, '');
       if (!/^\d{6}$/.test(body.code)) { this.feedback(text.invalid_code, form.elements.code); return; }
       this.lastCode = body.code;
-      route = 'verify-code';
+      route = this.channel === 'email' ? 'verify-email-code' : 'verify-code';
+    } else if (stage === 'google') {
+      route = 'google-start';
     } else if (stage === 'register') {
       body.challenge = this.challenge;
       body.username = form.elements.username.value.trim();
@@ -201,7 +267,9 @@
     this.feedback(''); this.pending(true);
     try {
       var data = await request(route, body);
-      if (data.registration_required) {
+      if (data.url && stage === 'google') {
+        window.location.assign(data.url);
+      } else if (data.registration_required) {
         this.verified = true;
         this.stageTo('register');
       } else if (data.authenticated) {
@@ -210,11 +278,12 @@
         this.forms.forEach(function (item) { item.hidden = true; });
         this.root.querySelector('[data-vwa-remember-wrap]').hidden = true;
         this.root.querySelector('[data-vwa-back]').hidden = true;
+        this.root.querySelector('[data-vwa-methods]').hidden = true;
         this.root.querySelector('[data-vwa-description]').hidden = true;
         this.root.querySelector('[data-vwa-success]').hidden = false;
         this.root.querySelector('[data-vwa-title]').textContent = text.account;
         this.root.dispatchEvent(new CustomEvent('voiceweb:authenticated', { bubbles: true }));
-        window.setTimeout(function () { window.location.assign(data.redirect || config.accountUrl); }, 800);
+        window.setTimeout(function () { goToAccount(data.redirect || config.accountUrl); }, 800);
       }
     } catch (error) { this.error(error); }
     finally { this.pending(false); }
@@ -229,7 +298,7 @@
   };
   Form.prototype.open = async function (opener) {
     this.opener = opener;
-    this.redirect = opener.dataset.vwaRedirect || config.returnUrl;
+    this.redirect = opener && opener.dataset.vwaRedirect || (this.googleProof ? this.redirect : config.returnUrl);
     this.root.hidden = false;
     this.scrollY = window.scrollY;
     document.body.style.setProperty('--vwa-scroll-y', '-' + this.scrollY + 'px');
@@ -245,8 +314,7 @@
     if (!this.busy) this.stageTo(this.stage);
     try {
       var data = await session();
-      if (data.logged_in) { window.location.assign(data.account_url); return; }
-      if (!data.sms_available && this.stage === 'phone') { this.stageTo('password'); this.feedback(text.sms_configuration); }
+      this.applySession(data);
     } catch (error) { this.error(error); }
   };
   Form.prototype.close = function () {
@@ -267,12 +335,15 @@
   Form.prototype.bind = function () {
     var self = this;
     this.forms.forEach(function (form) {
-      form.addEventListener('submit', function (event) { event.preventDefault(); if (form.dataset.vwaForm === 'phone') self.send(false); else self.authenticate(form); });
+      form.addEventListener('submit', function (event) { event.preventDefault(); if (form.dataset.vwaForm === 'phone' || form.dataset.vwaForm === 'email') self.send(false); else self.authenticate(form); });
     });
     this.root.querySelectorAll('[data-vwa-close]').forEach(function (button) { button.addEventListener('click', function () { self.close(); }); });
     this.root.querySelectorAll('[data-vwa-password-mode]').forEach(function (button) { button.addEventListener('click', function () { self.stageTo('password'); }); });
-    this.root.querySelectorAll('[data-vwa-otp-mode], [data-vwa-edit-phone]').forEach(function (button) { button.addEventListener('click', function () { self.challenge = ''; self.verified = false; self.stageTo('phone'); }); });
-    this.root.querySelector('[data-vwa-back]').addEventListener('click', function () { if (self.stage === 'register') self.stageTo('password'); else { self.challenge = ''; self.verified = false; self.stageTo('phone'); } });
+    this.root.querySelectorAll('[data-vwa-method]').forEach(function (button) { button.addEventListener('click', function () { self.selectMethod(button.dataset.vwaMethod); }); });
+    this.root.querySelectorAll('[data-vwa-otp-mode]').forEach(function (button) { button.addEventListener('click', function () { self.selectMethod(self.methods.find(function (method) { return method === 'sms' || method === 'email'; })); }); });
+    function backToEntry() { if (self.googleProof) { self.challenge = ''; self.stageTo('email'); } else self.selectMethod(self.channel); }
+    this.root.querySelector('[data-vwa-edit-phone]').addEventListener('click', backToEntry);
+    this.root.querySelector('[data-vwa-back]').addEventListener('click', backToEntry);
     this.root.querySelector('[data-vwa-resend]').addEventListener('click', function () { self.send(true); });
     this.root.querySelectorAll('[data-vwa-toggle-password]').forEach(function (button) {
       button.addEventListener('click', function () {
@@ -312,7 +383,13 @@
   };
 
   document.querySelectorAll('[data-vwa-root]').forEach(function (root) { instances.push(new Form(root)); });
+  if (instances.some(function (form) { return form.root.dataset.vwaMode === 'inline'; })) {
+    session().then(function (data) { instances.forEach(function (form) { if (form.root.dataset.vwaMode === 'inline') form.applySession(data); }); }).catch(function (error) { instances.forEach(function (form) { if (form.root.dataset.vwaMode === 'inline') form.error(error); }); });
+  }
   var modal = instances.find(function (form) { return form.root.dataset.vwaMode === 'modal'; });
+  if (config.googlePending && modal && !instances.some(function (form) { return form.root.dataset.vwaMode === 'inline'; })) {
+    modal.open(); modal.feedback(text.google_verify_email);
+  }
   if (modal) {
     document.querySelectorAll('a[href]').forEach(function (link) {
       try {
@@ -337,4 +414,8 @@
   if (window.visualViewport) { window.visualViewport.addEventListener('resize', viewport); window.visualViewport.addEventListener('scroll', viewport); }
   window.addEventListener('resize', viewport);
   window.addEventListener('pagehide', stopOtp);
+  window.addEventListener('pageshow', function (event) {
+    if (!event.persisted || !instances.length) return;
+    session(true).then(function (data) { if (data.logged_in) goToAccount(data.account_url, true); }).catch(function () { /* The visible form can retry normally. */ });
+  });
 })();

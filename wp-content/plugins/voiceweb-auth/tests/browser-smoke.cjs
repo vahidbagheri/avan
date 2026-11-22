@@ -80,7 +80,7 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
     await modal.locator('[name="username"]').fill('browser_user');
     await modal.locator('[data-vwa-form="register"] button[type="submit"]').click();
     await modal.locator('[data-vwa-success]').waitFor({ state: 'visible' });
-    await page.waitForURL('**/?vwa-ui-tested=1');
+    await page.waitForURL(url => url.searchParams.get('vwa-ui-tested') === '1');
     checks.push('password visibility, server validation and signup success UI');
     await page.locator('.cn-header-account[data-vwa-open]').click();
     await modal.waitFor({ state: 'visible' });

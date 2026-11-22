@@ -1,6 +1,7 @@
 <?php
 /** Verify theme-style loading without changing the stored active plugin list. */
 if ( PHP_SAPI !== 'cli' ) { http_response_code( 403 ); exit; }
+require __DIR__ . '/isolate.php';
 define( 'CN_LOG_DIR', sys_get_temp_dir() . '/voiceweb-auth-bootstrap-' . bin2hex( random_bytes( 6 ) ) );
 $_SERVER['HTTP_HOST'] = getenv( 'VOICEWEB_AUTH_TEST_HOST' ) ?: 'localhost';
 $_SERVER['REQUEST_URI'] = '/';
@@ -27,7 +28,7 @@ if ( ! function_exists( 'voiceweb_auth_account_link' ) || ! shortcode_exists( 'v
 	fwrite( STDERR, "FAIL: Theme import did not register its public UI.\n" ); exit( 1 );
 }
 $routes = rest_get_server()->get_routes();
-foreach ( array( 'session', 'request-code', 'verify-code', 'register', 'password-login' ) as $route ) {
+foreach ( array( 'session', 'request-code', 'verify-code', 'register', 'password-login', 'request-email-code', 'verify-email-code', 'google-start' ) as $route ) {
 	if ( ! isset( $routes[ '/voiceweb-auth/v1/' . $route ] ) ) {
 		fwrite( STDERR, "FAIL: Theme import did not register its REST routes.\n" ); exit( 1 );
 	}

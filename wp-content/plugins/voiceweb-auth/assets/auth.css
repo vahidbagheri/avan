@@ -11,7 +11,7 @@
   text-align: start;
   color-scheme: light;
 }
-.vwa-root *, .vwa-mobile-nav * { box-sizing: border-box; }
+.vwa-root, .vwa-root *, .vwa-mobile-nav, .vwa-mobile-nav * { box-sizing: border-box; }
 .vwa-root [hidden], .vwa-root[hidden] { display: none !important; }
 .vwa-root button, .vwa-root input { font: inherit; }
 .vwa-root svg { width: 24px; height: 24px; flex-shrink: 0; display: block; }
@@ -57,6 +57,13 @@
 .vwa-root .vwa-title { margin: 0 0 8px; color: var(--vwa-ink); font-size: 23px; font-weight: 750; line-height: 1.6; text-align: center; }
 .vwa-root .vwa-description { margin: 0 0 24px; color: var(--vwa-muted); font-size: 13px; line-height: 1.9; text-align: center; }
 .vwa-form { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.vwa-methods { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; }
+.vwa-root .vwa-method { flex: 1 1 auto; min-height: 44px; padding: 8px 12px; border: 1px solid var(--vwa-border); border-radius: 12px; color: var(--vwa-ink); background: var(--vwa-surface); font-size: 14px; }
+.vwa-root .vwa-method[aria-pressed="true"] { color: #075db1; border-color: #64a6e9; background: #edf5ff; }
+.vwa-root .vwa-method:disabled { opacity: .6; }
+.vwa-phone-chip bdi { overflow-wrap: anywhere; min-width: 0; }
+.vwa-root .vwa-google-button { color: #1f1f1f; background: #fff; border-color: #747775; box-shadow: none; }
+.vwa-root .vwa-google-button:hover { background: #f2f6fc; }
 .vwa-label { margin: 0; font-size: 13px; font-weight: 650; }
 .vwa-root .vwa-input {
   display: block;

@@ -2,25 +2,37 @@
 # Kadence Security Config Details: 2
 	# Protect System Files - Security > Settings > System Tweaks > System Files
 	<files .htaccess>
-		<IfModule mod_litespeed.c>
+		<IfModule mod_authz_core.c>
+			Require all denied
+		</IfModule>
+		<IfModule !mod_authz_core.c>
 			Order allow,deny
 			Deny from all
 		</IfModule>
 	</files>
 	<files readme.html>
-		<IfModule mod_litespeed.c>
+		<IfModule mod_authz_core.c>
+			Require all denied
+		</IfModule>
+		<IfModule !mod_authz_core.c>
 			Order allow,deny
 			Deny from all
 		</IfModule>
 	</files>
 	<files readme.txt>
-		<IfModule mod_litespeed.c>
+		<IfModule mod_authz_core.c>
+			Require all denied
+		</IfModule>
+		<IfModule !mod_authz_core.c>
 			Order allow,deny
 			Deny from all
 		</IfModule>
 	</files>
 	<files wp-config.php>
-		<IfModule mod_litespeed.c>
+		<IfModule mod_authz_core.c>
+			Require all denied
+		</IfModule>
+		<IfModule !mod_authz_core.c>
 			Order allow,deny
 			Deny from all
 		</IfModule>

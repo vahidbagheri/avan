@@ -34,7 +34,8 @@
 | موضوع | سند تخصصی |
 |---|---|
 | فروشگاه، حساب کاربری و دفترچهٔ چندآدرسی | [WOOCOMMERCE.fa.md](WOOCOMMERCE.fa.md) |
-| ورود، ثبت‌نام، OTP و سرویس پیامک | [AUTH.fa.md](AUTH.fa.md) |
+| ورود، ثبت‌نام، OTP، ایمیل، گوگل و سرویس پیامک | [AUTH.fa.md](AUTH.fa.md) |
+| راه‌اندازی مرحله‌به‌مرحلهٔ ورود گوگل با URLهای مستقیم | [راهنمای اتصال گوگل در AUTH](AUTH.fa.md#google-login-setup) |
 | بله‌پی، کارت‌به‌کارت و بررسی رسید | [PAYMENTS.fa.md](PAYMENTS.fa.md) |
 | گزینهٔ سراسری/محصولی درخواست تماس و پیگیری مدیریت | [INQUIRIES.fa.md](./INQUIRIES.fa.md) |
 | پایان sale، قیمت variation و cache بومی | [SALE-EXPIRY.fa.md](./SALE-EXPIRY.fa.md) |

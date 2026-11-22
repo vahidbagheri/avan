@@ -14,6 +14,28 @@ final class Database {
 		$challenges = self::table( 'challenges' );
 		$phones = self::table( 'phones' );
 		$limits = self::table( 'limits' );
+		$flows = self::table( 'flows' );
+		$identities = self::table( 'identities' );
+		dbDelta( "CREATE TABLE {$flows} (
+			id char(64) NOT NULL,
+			kind varchar(16) NOT NULL,
+			identity varchar(254) NOT NULL DEFAULT '',
+			code_hash char(64) NOT NULL DEFAULT '',
+			binding_hash char(64) NOT NULL,
+			payload longtext NOT NULL,
+			state varchar(16) NOT NULL DEFAULT 'pending',
+			attempts tinyint unsigned NOT NULL DEFAULT 0,
+			created_at bigint unsigned NOT NULL,
+			expires_at bigint unsigned NOT NULL,
+			PRIMARY KEY  (id),
+			KEY expires_at (expires_at)
+		) ENGINE=InnoDB {$collation};" );
+		dbDelta( "CREATE TABLE {$identities} (
+			key_hash char(64) NOT NULL,
+			user_id bigint unsigned DEFAULT NULL,
+			PRIMARY KEY  (key_hash),
+			KEY user_id (user_id)
+		) ENGINE=InnoDB {$collation};" );
 		dbDelta( "CREATE TABLE {$challenges} (
 			id char(64) NOT NULL,
 			phone varchar(11) NOT NULL,
@@ -50,11 +72,109 @@ final class Database {
 	}
 	public static function cleanup(): void {
 		global $wpdb;
-		foreach ( array( 'challenges', 'limits' ) as $name ) {
+		foreach ( array( 'challenges', 'limits', 'flows' ) as $name ) {
 			$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . self::table( $name ) . ' WHERE expires_at < %d', time() ) );
 		}
 	}
-	public static function delete_user( int $id ): void { global $wpdb; $wpdb->delete( self::table( 'phones' ), array( 'user_id' => $id ), array( '%d' ) ); }
+	public static function delete_user( int $id ): void {
+		global $wpdb;
+		foreach ( array( 'phones', 'identities' ) as $name ) { $wpdb->delete( self::table( $name ), array( 'user_id' => $id ), array( '%d' ) ); }
+	}
+	public function create_flow( string $kind, string $identity, string $device, array $payload = array(), string $code = '' ): array {
+		global $wpdb;
+		$token = bin2hex( random_bytes( 32 ) );
+		$id = Security::hash( 'flow|' . $token );
+		$expires = time() + ( $kind === 'email' ? (int) Settings::get( 'otp_seconds' ) : 10 * MINUTE_IN_SECONDS );
+		$inserted = $wpdb->insert( self::table( 'flows' ), array(
+			'id' => $id, 'kind' => $kind, 'identity' => $identity,
+			'code_hash' => $code === '' ? '' : Security::hash( 'email_otp|' . $token . '|' . $code ),
+			'binding_hash' => Security::hash( 'device|' . $device ), 'payload' => Settings::seal( wp_json_encode( $payload ) ),
+			'state' => $kind === 'email' ? 'pending' : 'active', 'created_at' => time(), 'expires_at' => $expires,
+		) );
+		if ( $inserted === false ) { throw new \RuntimeException( 'Could not create authentication flow.' ); }
+		return array( 'token' => $token, 'id' => $id, 'expires_at' => $expires );
+	}
+	public function activate_email( string $id ) {
+		global $wpdb;
+		return $this->transaction( function () use ( $wpdb, $id ) {
+			$table = self::table( 'flows' );
+			$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE id = %s FOR UPDATE", $id ), ARRAY_A );
+			if ( ! $row ) { throw new \RuntimeException( 'Missing email flow.' ); }
+			$this->query( $wpdb->prepare( "UPDATE {$table} SET state = 'consumed' WHERE kind = 'email' AND identity = %s AND binding_hash = %s AND id <> %s AND state = 'active'", $row['identity'], $row['binding_hash'], $id ) );
+			$this->query( $wpdb->prepare( "UPDATE {$table} SET state = 'active' WHERE id = %s AND state = 'pending'", $id ) );
+			return true;
+		} );
+	}
+	public function flow_context( string $kind, string $token, string $device ) {
+		global $wpdb;
+		if ( ! $device || ! preg_match( '/^[a-f0-9]{64}$/D', $token ) ) { return Security::error( 'expired' ); }
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . self::table( 'flows' ) . ' WHERE id = %s', Security::hash( 'flow|' . $token ) ), ARRAY_A );
+		if ( ! $row || $row['kind'] !== $kind || $row['state'] !== 'active' || (int) $row['expires_at'] <= time() || ! hash_equals( $row['binding_hash'], Security::hash( 'device|' . $device ) ) ) { return Security::error( 'expired' ); }
+		return array( 'identity' => $row['identity'], 'payload' => json_decode( Settings::unseal( $row['payload'] ), true ) ?: array() );
+	}
+	public function discard_flow( string $id ): void { global $wpdb; $wpdb->delete( self::table( 'flows' ), array( 'id' => $id ), array( '%s' ) ); }
+	public function consume_flow( string $kind, string $token, string $device, string $code = '' ) {
+		return $this->transaction( function () use ( $kind, $token, $device, $code ) {
+			global $wpdb;
+			if ( ! $device || ! preg_match( '/^[a-f0-9]{64}$/D', $token ) ) { return Security::error( 'expired' ); }
+			$table = self::table( 'flows' );
+			$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE id = %s FOR UPDATE", Security::hash( 'flow|' . $token ) ), ARRAY_A );
+			if ( ! $row || $row['kind'] !== $kind || $row['state'] !== 'active' || (int) $row['expires_at'] <= time() || ! hash_equals( $row['binding_hash'], Security::hash( 'device|' . $device ) ) ) { return Security::error( 'expired' ); }
+			if ( $kind === 'email' && ! hash_equals( $row['code_hash'], Security::hash( 'email_otp|' . $token . '|' . $code ) ) ) {
+				$attempts = (int) $row['attempts'] + 1;
+				$this->query( $wpdb->prepare( "UPDATE {$table} SET attempts = %d, state = %s WHERE id = %s", $attempts, $attempts >= 5 ? 'consumed' : 'active', $row['id'] ) );
+				return Security::error( $attempts >= 5 ? 'too_many_codes' : 'invalid_code', $attempts >= 5 ? 429 : 400 );
+			}
+			$this->query( $wpdb->prepare( "UPDATE {$table} SET state = 'consumed' WHERE id = %s", $row['id'] ) );
+			return array( 'identity' => $row['identity'], 'payload' => json_decode( Settings::unseal( $row['payload'] ), true ) ?: array() );
+		} );
+	}
+	/** Serialize creation across email and Google, and bind Google accounts by immutable sub. */
+	public function verified_email_user( string $email, string $subject = '', bool $authoritative = true ) {
+		$created_id = 0;
+		$result = $this->transaction( function () use ( $email, $subject, $authoritative, &$created_id ) {
+			global $wpdb;
+			$table = self::table( 'identities' );
+			$method = $subject === '' ? 'email' : 'google';
+			$subject_key = Security::hash( 'google|' . $subject );
+			if ( $subject !== '' ) {
+				$this->query( $wpdb->prepare( "INSERT INTO {$table} (key_hash) VALUES (%s) ON DUPLICATE KEY UPDATE key_hash = VALUES(key_hash)", $subject_key ) );
+				$id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT user_id FROM {$table} WHERE key_hash = %s FOR UPDATE", $subject_key ) );
+				if ( $id ) {
+					$user = get_user_by( 'id', $id );
+					return $user && Auth::may_code_login( $user, $method ) ? $user : Security::error( 'account_unavailable', 403 );
+				}
+				if ( ! $authoritative ) { return Security::error( 'google_verify_email', 403 ); }
+			}
+			$email_key = Security::hash( 'email_lock|' . strtolower( $email ) );
+			$this->query( $wpdb->prepare( "INSERT INTO {$table} (key_hash) VALUES (%s) ON DUPLICATE KEY UPDATE key_hash = VALUES(key_hash)", $email_key ) );
+			// Query IDs directly under the lock; a negative object-cache lookup may predate a concurrent registration.
+			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->users} WHERE user_email = %s LIMIT 2", $email ) );
+			if ( count( $ids ) > 1 ) { return Security::error( 'account_unavailable', 403 ); }
+			$user = $ids ? get_user_by( 'id', (int) $ids[0] ) : false;
+			if ( $user && ! Auth::may_code_login( $user, $method ) ) { return Security::error( 'account_unavailable', 403 ); }
+			if ( ! $user ) {
+				if ( ! Auth::registration_enabled() ) { return Security::error( 'registration_closed', 403 ); }
+				$username = 'vw_' . bin2hex( random_bytes( 10 ) );
+				$errors = apply_filters( 'voiceweb_auth_registration_errors', new \WP_Error(), $username, $email );
+				if ( is_wp_error( $errors ) && $errors->has_errors() ) { return $errors; }
+				$data = array( 'user_login' => $username, 'user_email' => $email, 'user_pass' => wp_generate_password( 32, true, true ), 'display_name' => strstr( $email, '@', true ), 'role' => class_exists( 'WooCommerce' ) ? 'customer' : 'subscriber' );
+				$id = wp_insert_user( $data );
+				if ( is_wp_error( $id ) ) { return Security::error( 'server', 503 ); }
+				$created_id = $id;
+				update_user_meta( $id, '_voiceweb_email_verified_at', time() );
+				$user = get_user_by( 'id', $id );
+				if ( class_exists( 'WooCommerce' ) ) { do_action( 'woocommerce_created_customer', $id, $data, true ); }
+				do_action( 'voiceweb_auth_registered', $id );
+			}
+			if ( $subject !== '' ) {
+				$this->query( $wpdb->prepare( "UPDATE {$table} SET user_id = %d WHERE key_hash = %s", $user->ID, $subject_key ) );
+			}
+			return $user;
+		}, true );
+		if ( is_wp_error( $result ) && $created_id ) { clean_user_cache( $created_id ); }
+		return $result;
+	}
 	private function query( string $sql ): int {
 		global $wpdb;
 		$result = $wpdb->query( $sql );

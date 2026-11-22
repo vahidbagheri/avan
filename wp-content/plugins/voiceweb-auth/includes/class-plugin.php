@@ -11,6 +11,7 @@ final class Plugin {
 		add_action( 'voiceweb_auth_cleanup', array( Database::class, 'cleanup' ) );
 		add_action( 'deleted_user', array( Database::class, 'delete_user' ) );
 		Settings::register();
+		Google::register();
 		UI::register();
 		add_action( 'rest_api_init', static function () {
 			$default = SMS::gateway();

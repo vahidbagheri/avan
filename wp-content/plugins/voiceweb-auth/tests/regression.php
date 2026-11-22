@@ -1,6 +1,7 @@
 <?php
 /** Real WordPress/DB regression checks, with an isolated SMS gateway. No real SMS is sent. */
 if ( PHP_SAPI !== 'cli' ) { http_response_code( 403 ); exit; }
+require __DIR__ . '/isolate.php';
 define( 'CN_LOG_DIR', sys_get_temp_dir() . '/voiceweb-auth-regression-' . bin2hex( random_bytes( 6 ) ) );
 $_SERVER['HTTP_HOST'] = getenv( 'VOICEWEB_AUTH_TEST_HOST' ) ?: 'localhost';
 $_SERVER['REQUEST_URI'] = '/';

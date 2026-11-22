@@ -3,6 +3,47 @@
 [سند تحویل](./HANDOFF.fa.md) · [نمای کلی](./README.fa.md) ·
 [ورود](./AUTH.fa.md) · [ووکامرس](./WOOCOMMERCE.fa.md) · [پرداخت](./PAYMENTS.fa.md)
 
+## آزمون روش‌های ورود — ۲۲ نوامبر ۲۰۲۶
+
+نسخهٔ Auth اکنون `1.2.1` است؛ نصب این مرحله در `C:/Users/123/Local Sites/avanback/app/public`
+و MySQL آن روی پورت `10046` است. شمارهٔ پورت مثال‌های تاریخی پایین را به نصب دیگر تعمیم ندهید.
+تنظیمات فعلی: پیامک، ایمیل و رمز فعال؛ گوگل بدون اعتبارنامه و غیرفعال است. WP Mail SMTP بارگذاری می‌شود.
+
+از ریشهٔ وردپرس و به‌ترتیب اجرا کنید:
+
+```powershell
+php -d mysqli.default_port=10046 wp-content/plugins/voiceweb-auth/tests/regression.php
+php -d mysqli.default_port=10046 wp-content/plugins/voiceweb-auth/tests/module-bootstrap.php
+php -d mysqli.default_port=10046 wp-content/plugins/voiceweb-auth/tests/sms-gateways.php
+php -d mysqli.default_port=10046 wp-content/plugins/voiceweb-auth/tests/login-methods.php
+$env:VOICEWEB_MYSQL_PORT = '10046'
+# در صورت نیاز مسیر بسته و مرورگر نصب‌شده را مشخص کنید:
+# $env:VOICEWEB_PLAYWRIGHT_PATH = 'C:/path/to/node_modules/playwright'
+# $env:VOICEWEB_BROWSER_EXECUTABLE = 'C:/path/to/chrome-headless-shell.exe'
+node wp-content/plugins/voiceweb-auth/tests/login-methods-browser.cjs
+$env:VOICEWEB_AUTH_SITE = 'https://avanback.local'
+node wp-content/plugins/voiceweb-auth/tests/login-redirect-http.cjs
+```
+
+نتیجهٔ اجراشده: ۹۱ بررسی regression، بوت ماژول، ۳۲ بررسی SMS، ۸۱ بررسی ایمیل/گوگل/تنظیمات
+و ۹ سناریوی مرورگر موفق؛ خطای JavaScript صفر. مرورگر از template و asset واقعی PHP در fixture
+ایزوله استفاده می‌کند و اولویت، اعتبارسنجی، ورود ایمیلی، شروع OAuth، حالت فقط رمز، تأیید
+صندوق برای گوگل، پنل و عرض‌های ۳۲۰/۳۹۰/۷۶۸/۱۴۴۰ را پوشش می‌دهد. بیرون‌زدگی مودال از viewport موبایل نیز رفع شد.
+
+`login-redirect-http.cjs` فقط روی نصب محلی اجرا می‌شود و ۴ بررسی واقعی HTTP دارد: فرم مهمان
+no-store، ورود ایمیلی و داشبورد در اولین GET، تشخیص کوکی در session و بازگشت گوگل با کوکی به داشبورد.
+ارسال ایمیل و پاسخ token endpoint گوگل در یک محافظ MU موقت محدود به localhost و header تصادفی
+شبیه‌سازی می‌شوند؛ محافظ و حساب‌های خودش در finally پاک می‌شوند. تنظیمات سرویس یا افزونهٔ امنیتی
+ذخیره نمی‌شوند. این آزمون جای تست اتصال واقعی SMTP/Google را نمی‌گیرد.
+
+ارسال ایمیل، SMS و HTTP گوگل در این تست‌ها شبیه‌سازی شده‌اند؛ Google/SMTP واقعی تأیید نشده‌اند.
+کاربرهای موقت پاک و تنظیمات روش‌ها/اعتبارنامه‌های ذخیره‌شده حفظ می‌شوند. `tests/isolate.php`
+فقط در پردازش CLI از lockout افزونهٔ امنیتی و ارسال واقعی جلوگیری می‌کند؛ فهرست فعال‌سازی
+یا تنظیمات امنیتی نصب را تغییر نمی‌دهد. برای آزمون واقعی، OAuth Client/URI گوگل و SMTP مقصد
+باید تکمیل شوند. راه‌اندازی و استثنای callback عمومی در [AUTH](./AUTH.fa.md) آمده است.
+
+ابزار CUA این جلسه متصل نبود؛ تست تصویری فوق با Chromium نصب‌شده و Playwright محلی انجام شد.
+
 ## تحویل کاتالوگ آوان چرم — ۲۰ نوامبر ۲۰۲۶
 
 ### آماده‌سازی انتشار — ۲۱ نوامبر ۲۰۲۶

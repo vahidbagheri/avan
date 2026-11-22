@@ -9,6 +9,9 @@ final class Settings {
 		'kavenegar_key_enc' => '', 'kavenegar_template' => '',
 		'kavenegar_token2' => '', 'kavenegar_token3' => '', 'kavenegar_token10' => '', 'kavenegar_token20' => '',
 		'otp_seconds' => 300, 'resend_seconds' => 60, 'mobile_navigation' => true, 'registration_enabled' => true,
+		'enabled_methods' => array( 'sms', 'email', 'password' ),
+		'method_order' => array( 'sms', 'email', 'google', 'password' ),
+		'google_client_id' => '', 'google_secret_enc' => '',
 	);
 	public static function register(): void {
 		add_action( 'admin_menu', static function () { add_options_page( 'ورود ویس وب', 'ورود ویس وب', 'manage_options', 'voiceweb-auth', array( self::class, 'page' ) ); } );
@@ -28,19 +31,33 @@ final class Settings {
 		$iv = random_bytes( 12 );
 		$tag = '';
 		$cipher = openssl_encrypt( $password, 'aes-256-gcm', hash( 'sha256', wp_salt( 'auth' ), true ), OPENSSL_RAW_DATA, $iv, $tag );
-		if ( $cipher === false ) { throw new \RuntimeException( 'Could not protect SMS credentials.' ); }
+		if ( $cipher === false ) { throw new \RuntimeException( 'Could not protect authentication data.' ); }
 		return base64_encode( $iv . $tag . $cipher );
 	}
 	public static function password(): string {
 		if ( defined( 'VOICEWEB_SMS_PASSWORD' ) ) { return (string) VOICEWEB_SMS_PASSWORD; }
 		return self::unseal( (string) self::get( 'password_enc' ) );
 	}
-	private static function unseal( string $encrypted ): string {
+	public static function unseal( string $encrypted ): string {
 		$data = base64_decode( $encrypted, true );
 		if ( ! $data || strlen( $data ) < 29 ) { return ''; }
 		return (string) openssl_decrypt( substr( $data, 28 ), 'aes-256-gcm', hash( 'sha256', wp_salt( 'auth' ), true ), OPENSSL_RAW_DATA, substr( $data, 0, 12 ), substr( $data, 12, 16 ) );
 	}
 	public static function username(): string { return defined( 'VOICEWEB_SMS_USERNAME' ) ? (string) VOICEWEB_SMS_USERNAME : (string) self::get( 'username' ); }
+	public static function method_labels(): array {
+		return array( 'sms' => 'کد پیامکی', 'email' => 'کد ایمیلی', 'google' => 'حساب گوگل', 'password' => 'رمز عبور' );
+	}
+	public static function methods(): array {
+		$order = array_unique( array_merge( (array) self::get( 'method_order' ), array_keys( self::method_labels() ) ) );
+		return array_values( array_intersect( $order, (array) self::get( 'enabled_methods' ), array_keys( self::method_labels() ) ) );
+	}
+	public static function enabled( string $method ): bool { return in_array( $method, self::methods(), true ); }
+	public static function google_client_id(): string {
+		return trim( defined( 'VOICEWEB_GOOGLE_CLIENT_ID' ) ? (string) VOICEWEB_GOOGLE_CLIENT_ID : (string) self::get( 'google_client_id' ) );
+	}
+	public static function google_secret(): string {
+		return defined( 'VOICEWEB_GOOGLE_CLIENT_SECRET' ) ? (string) VOICEWEB_GOOGLE_CLIENT_SECRET : self::unseal( (string) self::get( 'google_secret_enc' ) );
+	}
 	public static function provider(): string {
 		return self::get( 'provider' ) === 'kavenegar' ? 'kavenegar' : 'mehrafraz';
 	}
@@ -65,7 +82,7 @@ final class Settings {
 		$result = array_merge( self::DEFAULTS, $old );
 		// The Settings API sanitizes twice when it first creates an option.
 		// Accept only authenticated ciphertext from the first pass, never plaintext here.
-		foreach ( array( 'password_enc', 'kavenegar_key_enc' ) as $key ) {
+		foreach ( array( 'password_enc', 'kavenegar_key_enc', 'google_secret_enc' ) as $key ) {
 			if ( isset( $input[ $key ] ) && is_string( $input[ $key ] ) && self::unseal( $input[ $key ] ) !== '' ) { $result[ $key ] = $input[ $key ]; }
 		}
 		if ( isset( $input['provider'] ) && in_array( $input['provider'], array( 'mehrafraz', 'kavenegar' ), true ) ) { $result['provider'] = $input['provider']; }
@@ -93,6 +110,31 @@ final class Settings {
 		$result['resend_seconds'] = max( 45, min( 180, (int) ( $input['resend_seconds'] ?? 60 ) ) );
 		$result['mobile_navigation'] = ! empty( $input['mobile_navigation'] );
 		$result['registration_enabled'] = ! empty( $input['registration_enabled'] );
+		if ( array_key_exists( 'enabled_methods', $input ) ) {
+			$result['enabled_methods'] = array_values( array_intersect( array_keys( self::method_labels() ), (array) $input['enabled_methods'] ) );
+			if ( ! $result['enabled_methods'] ) {
+				$result['enabled_methods'] = array( 'password' );
+				add_settings_error( 'voiceweb_auth_settings', 'enabled_methods', 'حداقل یک روش ورود لازم است؛ ورود با رمز عبور فعال نگه داشته شد.' );
+			}
+		}
+		$order = array_keys( self::method_labels() );
+		if ( isset( $input['priority'] ) && is_array( $input['priority'] ) ) {
+			$priority = $input['priority'];
+			usort( $order, static fn( $a, $b ) => ( max( 1, min( 99, (int) ( $priority[ $a ] ?? 99 ) ) ) <=> max( 1, min( 99, (int) ( $priority[ $b ] ?? 99 ) ) ) ) ?: ( array_search( $a, array_keys( self::method_labels() ), true ) <=> array_search( $b, array_keys( self::method_labels() ), true ) ) );
+			$result['method_order'] = $order;
+		} elseif ( isset( $input['method_order'] ) && is_array( $input['method_order'] ) ) {
+			$result['method_order'] = array_values( array_unique( array_merge( array_intersect( $input['method_order'], $order ), $order ) ) );
+		}
+		if ( isset( $input['google_client_id'] ) && is_string( $input['google_client_id'] ) ) {
+			$id = trim( $input['google_client_id'] );
+			if ( $id === '' || ( strlen( $id ) <= 254 && preg_match( '/^[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/D', $id ) ) ) { $result['google_client_id'] = $id; }
+			else { add_settings_error( 'voiceweb_auth_settings', 'google_client_id', 'شناسهٔ کلاینت گوگل معتبر نیست. مقدار قبلی حفظ شد.' ); }
+		}
+		if ( ! empty( $input['google_client_secret'] ) && is_string( $input['google_client_secret'] ) ) {
+			$secret = trim( $input['google_client_secret'] );
+			if ( strlen( $secret ) <= 512 && preg_match( '/^[A-Za-z0-9_-]+$/D', $secret ) ) { $result['google_secret_enc'] = self::seal( $secret ); }
+			else { add_settings_error( 'voiceweb_auth_settings', 'google_client_secret', 'کلید محرمانهٔ گوگل معتبر نیست. مقدار قبلی حفظ شد.' ); }
+		}
 		if ( ! empty( $input['password'] ) && is_string( $input['password'] ) ) { $result['password_enc'] = self::seal( $input['password'] ); }
 		return $result;
 	}
@@ -100,10 +142,27 @@ final class Settings {
 		if ( ! current_user_can( 'manage_options' ) ) { return; }
 		?>
 		<div class="wrap" dir="rtl">
-			<h1>ورود ویس وب</h1><p>ورود با کد پیامکی، ثبت‌نام تأییدشده و دسترسی سریع موبایل.</p>
+			<h1>ورود ویس وب</h1><p>روش‌های ورود، ترتیب نمایش و تنظیمات ارسال کد و گوگل.</p>
 			<?php settings_errors( 'voiceweb_auth_settings' ); ?>
 			<form method="post" action="options.php">
 				<?php settings_fields( 'voiceweb_auth' ); ?>
+				<h2>روش‌های ورود و اولویت نمایش</h2>
+				<p>عدد کمتر، اولویت بالاتر دارد. اولین روش فعال هنگام بازشدن فرم انتخاب می‌شود. اولویت‌های برابر به ترتیب پیامک، ایمیل، گوگل و رمز نمایش داده می‌شوند.</p>
+				<input type="hidden" name="voiceweb_auth_settings[enabled_methods][]" value="">
+				<table class="widefat striped" style="max-width:700px"><thead><tr><th>روش ورود</th><th>فعال</th><th>اولویت نمایش</th></tr></thead><tbody>
+				<?php foreach ( self::method_labels() as $method => $label ) { ?>
+					<tr><th scope="row"><?php echo esc_html( $label ); ?></th><td><label><input type="checkbox" name="voiceweb_auth_settings[enabled_methods][]" value="<?php echo esc_attr( $method ); ?>" <?php checked( self::enabled( $method ) ); ?>> <span class="screen-reader-text"><?php echo esc_html( 'فعال‌سازی ' . $label ); ?></span></label></td><td><label><span class="screen-reader-text"><?php echo esc_html( 'اولویت ' . $label ); ?></span><input type="number" min="1" max="99" name="voiceweb_auth_settings[priority][<?php echo esc_attr( $method ); ?>]" value="<?php echo esc_attr( array_search( $method, (array) self::get( 'method_order' ), true ) + 1 ); ?>" style="width:80px"></label></td></tr>
+				<?php } ?>
+				</tbody></table>
+				<h2>ورود با ایمیل</h2><p>کد یک‌بارمصرف از طریق <code>wp_mail()</code> ارسال می‌شود و تنظیمات WP Mail SMTP را استفاده می‌کند. ابتدا ارسال آزمایشی را در <a href="<?php echo esc_url( admin_url( 'admin.php?page=wp-mail-smtp-tools&tab=test' ) ); ?>">ابزارهای WP Mail SMTP</a> بررسی کنید. حساب جدید پس از تأیید ایمیل ساخته می‌شود.</p>
+				<h2>ورود با گوگل</h2>
+				<table class="form-table" role="presentation"><tbody>
+					<tr><th><label for="vwa-google-client-id">Google Client ID</label></th><td><input class="regular-text" dir="ltr" id="vwa-google-client-id" name="voiceweb_auth_settings[google_client_id]" value="<?php echo esc_attr( self::get( 'google_client_id' ) ); ?>" autocomplete="off"></td></tr>
+					<tr><th><label for="vwa-google-secret">Google Client Secret</label></th><td><input type="password" class="regular-text" dir="ltr" id="vwa-google-secret" name="voiceweb_auth_settings[google_client_secret]" value="" autocomplete="new-password" placeholder="<?php echo self::google_secret() ? 'کلید ثبت شده است' : 'کلید محرمانه را وارد کنید'; ?>"><p class="description">کلید رمزگذاری می‌شود؛ خالی گذاشتن فیلد، مقدار قبلی را حفظ می‌کند.</p></td></tr>
+					<tr><th>Authorized redirect URI</th><td><code dir="ltr" style="overflow-wrap:anywhere"><?php echo esc_html( Google::callback_url() ); ?></code><p class="description">در Google Cloud یک OAuth Client از نوع Web application بسازید و همین نشانی را دقیقاً در Authorized redirect URIs ثبت کنید. سایت عملیاتی باید HTTPS داشته باشد.</p></td></tr>
+				</tbody></table>
+				<?php if ( self::enabled( 'google' ) && ! Google::configured() ) { ?><p class="notice notice-warning inline">برای استفاده از ورود گوگل، شناسه و کلید محرمانه را تکمیل کنید.</p><?php } ?>
+				<h2>ارسال پیامک و تنظیمات عمومی</h2>
 				<table class="form-table" role="presentation">
 					<tbody><tr><th scope="row"><label for="vwa-sms-provider">سرویس پیامک</label></th><td><select id="vwa-sms-provider" name="voiceweb_auth_settings[provider]" aria-describedby="vwa-provider-help"><option value="mehrafraz" <?php selected( self::provider(), 'mehrafraz' ); ?>>مهر افراز</option><option value="kavenegar" <?php selected( self::provider(), 'kavenegar' ); ?>>کاوه‌نگار — الگو / Lookup</option></select><p class="description" id="vwa-provider-help">ارسال کد فقط با سرویس انتخاب‌شده انجام می‌شود. تنظیمات هر دو سرویس حفظ می‌شوند.</p></td></tr></tbody>
 					<tbody data-vwa-sms-provider="mehrafraz" <?php echo self::provider() === 'mehrafraz' ? '' : 'hidden'; ?>>
@@ -126,7 +185,7 @@ final class Settings {
 					<tr><th scope="row">اعتبار کد</th><td><input type="number" name="voiceweb_auth_settings[otp_seconds]" value="<?php echo esc_attr( self::get( 'otp_seconds' ) ); ?>" min="180" max="600"> ثانیه</td></tr>
 					<tr><th scope="row">فاصلهٔ ارسال دوباره</th><td><input type="number" name="voiceweb_auth_settings[resend_seconds]" value="<?php echo esc_attr( self::get( 'resend_seconds' ) ); ?>" min="45" max="180"> ثانیه</td></tr>
 					<tr><th scope="row">نمایش در موبایل</th><td><label><input type="checkbox" name="voiceweb_auth_settings[mobile_navigation]" value="1" <?php checked( self::get( 'mobile_navigation' ) ); ?>> نوار ثابت خانه، فروشگاه و حساب کاربری</label></td></tr>
-					<tr><th scope="row">ثبت‌نام</th><td><label><input type="checkbox" name="voiceweb_auth_settings[registration_enabled]" value="1" <?php checked( self::get( 'registration_enabled' ) ); ?>> اجازهٔ ساخت حساب جدید پس از تأیید موبایل</label></td></tr>
+					<tr><th scope="row">ثبت‌نام</th><td><label><input type="checkbox" name="voiceweb_auth_settings[registration_enabled]" value="1" <?php checked( self::get( 'registration_enabled' ) ); ?>> اجازهٔ ساخت حساب جدید پس از تأیید موبایل، ایمیل یا گوگل</label></td></tr>
 					</tbody>
 				</table>
 				<?php submit_button( 'ذخیرهٔ تنظیمات' ); ?>
